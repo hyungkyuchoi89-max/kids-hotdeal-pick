@@ -3,8 +3,12 @@
   "handle": "@kids_hotdeal_pick",
   "slogan": "내가 찾아줄게 초특가🔥",
   "updated_at": "2026-12-11T12:06:00+09:00",
-  "updated_short": "12.11 12:05 기준",
-  "checked_label": "2026-12-11 12:05 확인",
+  "updated_check_range": [
+    "2026-12-10 16:58",
+    "2026-12-11 12:05"
+  ],
+  "updated_short": "12.10~12.11 확인",
+  "checked_label": "2026-12-10 16:58 ~ 12-11 12:05 확인",
   "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
   "source": "data/kids_catalog.json",
   "brands": [
