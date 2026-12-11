@@ -1,0 +1,191 @@
+:root{
+  --bg:#FFFCF8;
+  --card:#FFFFFF;
+  --ink:#17171B;
+  --muted:#6E6B66;
+  --line:#EFE8DF;
+  --coral:#FF5A36;
+  --coral-soft:#FFF0EB;
+  --radius:18px;
+  --wrap:640px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  font-size:16px;
+  line-height:1.5;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+ul{list-style:none;margin:0;padding:0}
+
+/* ── 상단 바 ───────────────────────────── */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,252,248,.92);
+  backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:var(--wrap);margin:0 auto;
+  display:flex;align-items:center;gap:8px;
+  height:52px;padding:0 18px;
+}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--coral);display:inline-block;flex:none}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.03em}
+.stamp{
+  margin-left:auto;font-size:11.5px;font-weight:600;color:var(--muted);
+  background:#F6F1EA;border-radius:999px;padding:4px 9px;letter-spacing:-.01em;
+}
+
+/* ── 본문 ──────────────────────────────── */
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 16px 40px}
+
+.hero{padding:26px 2px 18px}
+.eyebrow{
+  margin:0 0 8px;font-size:10.5px;font-weight:800;letter-spacing:.16em;
+  color:var(--coral);
+}
+.hero h1{
+  margin:0;font-size:27px;line-height:1.32;font-weight:800;letter-spacing:-.045em;
+}
+.lead{
+  margin:12px 0 0;font-size:13.5px;line-height:1.62;color:var(--muted);font-weight:500;
+}
+.lead b{color:var(--ink);font-weight:700}
+.stats{
+  margin:14px 0 0;font-size:12px;font-weight:600;color:var(--muted);
+  padding-top:12px;border-top:1px dashed var(--line);
+}
+
+/* ── 브랜드 필터 ────────────────────────── */
+.chips{
+  position:sticky;top:52px;z-index:15;
+  display:flex;gap:7px;overflow-x:auto;
+  padding:10px 2px 12px;
+  margin:0 -16px;padding-left:16px;padding-right:16px;
+  background:linear-gradient(var(--bg) 68%,rgba(255,252,248,0));
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;border:1px solid var(--line);background:var(--card);
+  color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:-.01em;
+  padding:7px 13px;border-radius:999px;cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip .n{font-weight:600;opacity:.55;margin-left:3px;font-size:11px}
+
+/* ── 브랜드 블록 ────────────────────────── */
+.list{display:flex;flex-direction:column;gap:14px}
+.loading{color:var(--muted);font-size:13.5px;padding:24px 2px}
+
+.brand{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:0 1px 2px rgba(23,23,27,.03),0 8px 22px -18px rgba(23,23,27,.35);
+}
+.brand-head{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 14px 12px;
+}
+.brand-thumb{
+  width:60px;height:60px;border-radius:14px;object-fit:cover;flex:none;
+  background:#F2ECE4;
+}
+.brand-thumb.blank{
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:20px;color:#B7AFA4;
+}
+.brand-meta{min-width:0;flex:1}
+.brand-meta h2{
+  margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.035em;
+  display:flex;align-items:center;gap:6px;
+}
+.brand-meta h2 .count{
+  font-size:11px;font-weight:700;color:var(--coral);background:var(--coral-soft);
+  border-radius:999px;padding:2px 7px;letter-spacing:0;
+}
+.brand-meta p{margin:3px 0 0;font-size:12px;font-weight:600;color:var(--muted)}
+.brand-meta p b{color:var(--ink);font-weight:800}
+
+.rows{border-top:1px solid var(--line)}
+.row{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 14px;
+  border-bottom:1px solid var(--line);
+  transition:background .15s;
+}
+.row:last-child{border-bottom:0}
+.row:active{background:#FAF6F0}
+.row-l{min-width:0;flex:1}
+.kind{
+  display:block;font-size:14.5px;font-weight:700;letter-spacing:-.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sub{
+  display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sub .band{color:var(--coral)}
+.sub .sep{opacity:.45;margin:0 4px}
+.row-r{text-align:right;flex:none;line-height:1.25}
+.was{
+  display:block;font-size:10.5px;color:#A8A29A;font-weight:600;
+  text-decoration:line-through;
+}
+.now{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.03em}
+.now small{font-size:11px;font-weight:700;margin-left:1px}
+.cta{
+  flex:none;background:var(--coral);color:#fff;
+  font-size:12px;font-weight:800;letter-spacing:-.02em;
+  padding:9px 11px;border-radius:11px;
+  white-space:nowrap;
+}
+.cta.soon{background:#F1ECE5;color:#A8A29A}
+
+/* ── 안내 ──────────────────────────────── */
+.notice{
+  margin:26px 0 0;padding:18px 16px;
+  background:#F8F3EC;border-radius:var(--radius);
+}
+.notice h2{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:-.02em}
+.notice ul{display:flex;flex-direction:column;gap:5px}
+.notice li{
+  position:relative;padding-left:9px;font-size:11.8px;line-height:1.6;color:var(--muted);font-weight:500;
+}
+.notice li::before{
+  content:"";position:absolute;left:0;top:7px;width:3px;height:3px;border-radius:50%;background:#C9C1B6;
+}
+.disclosure{
+  margin:12px 0 0;font-size:11px;line-height:1.6;color:#8C857B;font-weight:600;
+  padding-top:10px;border-top:1px solid #EAE2D7;
+}
+
+.foot{padding:26px 2px 0;text-align:center}
+.foot-name{
+  margin:0;display:inline-flex;align-items:center;gap:7px;
+  font-size:15px;font-weight:800;letter-spacing:-.03em;
+}
+.foot-line{margin:6px 0 0;font-size:12.5px;font-weight:600;color:var(--muted)}
+.foot-fine{
+  margin:10px 0 0;font-size:11px;line-height:1.6;color:#A8A29A;font-weight:500;
+}
+.foot-fine b{color:var(--muted)}
+.njs{padding:24px 16px;color:var(--muted);font-size:13px}
+.empty{color:var(--muted);font-size:13.5px;padding:22px 2px;text-align:center}
+
+@media (min-width:520px){
+  .hero h1{font-size:31px}
+  .lead .br{display:none}
+  .brand-thumb{width:68px;height:68px}
+}
+@media (prefers-color-scheme:dark){
+  /* 라이트 고정: 쿠팡 상품 사진·가격 가독성 우선 */
+}
