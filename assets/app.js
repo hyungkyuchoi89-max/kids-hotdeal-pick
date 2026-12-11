@@ -4,7 +4,8 @@
   "use strict";
 
   var DATA_URL = "data/products.json";
-  var state = { data: null, brand: "all" };
+  var VISIBLE = 4; // 브랜드마다 처음에 보여 줄 상품 수
+  var state = { data: null, brand: "all", open: {} };
 
   var el = {
     list: document.getElementById("list"),
@@ -90,6 +91,14 @@
       ? '<img class="brand-thumb" src="' + esc(b.image) + '" alt="' + esc(b.name) + ' 대표 상품" loading="lazy" decoding="async">'
       : '<div class="brand-thumb blank" aria-hidden="true">' + esc(b.name.charAt(0)) + "</div>";
     var from = typeof b.from === "number" ? '<b>' + won(b.from) + "</b>부터" : "";
+    var open = !!state.open[b.name];
+    var shown = open ? b.items : b.items.slice(0, VISIBLE);
+    var more = b.items.length - shown.length;
+    var moreBtn = more > 0
+      ? '<button class="more" type="button" data-brand="' + esc(b.name) + '">' +
+        esc(b.name === state.brand ? "" : "") + more + "개 더 보기" +
+        '<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3.5 5 7.5 9 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>'
+      : "";
     return '<section class="brand">' +
       '<div class="brand-head">' + thumb +
         '<div class="brand-meta">' +
@@ -97,7 +106,8 @@
           "<p>" + from + (from ? ' <span class="sep" style="opacity:.45">·</span> ' : "") + "최저가 순</p>" +
         "</div>" +
       "</div>" +
-      '<ul class="rows">' + b.items.map(rowHTML).join("") + "</ul>" +
+      '<ul class="rows">' + shown.map(rowHTML).join("") + "</ul>" +
+      moreBtn +
     "</section>";
   }
 
@@ -116,6 +126,16 @@
       Array.prototype.forEach.call(el.chips.querySelectorAll(".chip"), function (c) {
         c.setAttribute("aria-pressed", c === btn ? "true" : "false");
       });
+      paint();
+    });
+  }
+
+  function bindMore() {
+    el.list.addEventListener("click", function (e) {
+      var btn = e.target.closest(".more");
+      if (!btn) return;
+      var name = btn.getAttribute("data-brand");
+      state.open[name] = true;
       paint();
     });
   }
@@ -141,6 +161,7 @@
     if (data.handle) el.handle.textContent = data.handle;
 
     renderChips(brands);
+    bindMore();
     el.list.innerHTML = "";
     paint();
   }
