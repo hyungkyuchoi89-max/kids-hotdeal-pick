@@ -15,7 +15,6 @@
     checked: document.getElementById("checked"),
     disclosure: document.getElementById("disclosure"),
     slogan: document.getElementById("slogan"),
-    handle: document.getElementById("handle"),
     empty: document.getElementById("empty")
   };
 
@@ -158,7 +157,6 @@
     el.checked.textContent = data.checked_label || "-";
     if (data.disclosure) el.disclosure.textContent = data.disclosure;
     if (data.slogan) el.slogan.textContent = data.slogan;
-    if (data.handle) el.handle.textContent = data.handle;
 
     renderChips(brands);
     bindMore();
